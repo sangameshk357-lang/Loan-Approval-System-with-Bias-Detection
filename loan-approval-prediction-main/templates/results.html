@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loan Prediction Results</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+
+:root{
+    --primary:#8b5cf6;
+    --secondary:#ec4899;
+    --dark:#050816;
+    --card:#111827;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:#050816;
+    overflow-x:hidden;
+    overflow-y:auto;
+    color:white;
+    position:relative;
+}
+/* Background Glow */
+
+body::before{
+    content:'';
+    position:absolute;
+    width:350px;
+    height:350px;
+    background:purple;
+    top:-100px;
+    right:-100px;
+    border-radius:50%;
+    filter:blur(140px);
+    opacity:0.35;
+}
+
+body::after{
+    content:'';
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:#ff00aa;
+    bottom:-100px;
+    left:-100px;
+    border-radius:50%;
+    filter:blur(140px);
+    opacity:0.25;
+}
+
+/* Navbar */
+
+.navbar{
+    background:rgba(10,15,30,0.95) !important;
+    border-bottom:1px solid #1f2937;
+    backdrop-filter:blur(10px);
+}
+
+.navbar-brand{
+    font-size:26px;
+    font-weight:bold;
+    background:linear-gradient(to right,#8b5cf6,#ec4899);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* Main Wrapper */
+
+.page-wrapper{
+    padding-top:40px;
+    padding-bottom:40px;
+    position:relative;
+    z-index:1;
+}
+
+/* Card */
+
+.glass-card{
+    background:rgba(17,24,39,0.92);
+    border:1px solid #2d3748;
+    backdrop-filter:blur(14px);
+    border-radius:30px;
+    overflow:hidden;
+    box-shadow:0 0 35px rgba(0,0,0,0.45);
+}
+
+/* Result Header */
+
+.result-header{
+    padding:45px 30px;
+    text-align:center;
+    color:white;
+}
+
+.result-header.eligible{
+    background:linear-gradient(to right,#059669,#10b981);
+}
+
+.result-header.review{
+    background:linear-gradient(to right,#d97706,#f59e0b);
+}
+
+.result-header.not-eligible{
+    background:linear-gradient(to right,#dc2626,#ef4444);
+}
+
+/* Icons */
+
+.result-icon{
+    font-size:75px;
+    margin-bottom:20px;
+}
+
+/* Title */
+
+.result-title{
+    font-size:38px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.result-subtitle{
+    font-size:18px;
+    opacity:0.95;
+}
+
+/* Detail Section */
+
+.details-section{
+    background:transparent;
+}
+
+/* Detail Items */
+
+.detail-item{
+    padding:22px 28px;
+    border-bottom:1px solid #374151;
+}
+
+.detail-label{
+    font-size:13px;
+    text-transform:uppercase;
+    color:#9ca3af;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+.detail-value{
+    color:#f3f4f6;
+    font-size:17px;
+    margin-top:5px;
+}
+
+/* Headings */
+
+h6{
+    color:#f3f4f6 !important;
+}
+
+/* Progress */
+
+.progress{
+    height:22px;
+    border-radius:20px;
+    background:#1f2937;
+}
+
+.progress-bar{
+    background:linear-gradient(to right,#7c3aed,#ec4899) !important;
+    font-weight:bold;
+}
+
+/* Lists */
+
+ul li{
+    margin-bottom:12px;
+    color:#d1d5db;
+}
+
+/* Alerts */
+
+.alert{
+    border:none;
+    border-radius:16px;
+    padding:18px;
+    font-size:16px;
+}
+
+/* Buttons */
+
+.btn{
+    border:none;
+    border-radius:14px;
+    padding:12px 24px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.03);
+}
+
+.btn-back{
+    background:linear-gradient(to right,#64748b,#94a3b8);
+    color:white;
+}
+
+.btn-primary{
+    background:linear-gradient(to right,#7c3aed,#ec4899);
+}
+
+/* Footer */
+
+.text-white-50{
+    color:#94a3b8 !important;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+    .result-title{
+        font-size:28px;
+    }
+
+    .result-icon{
+        font-size:60px;
+    }
+
+    .detail-item{
+        padding:18px;
+    }
+
+    .glass-card{
+        border-radius:20px;
+    }
+}
+/* Scrollbar */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-track{
+    background:#111827;
+}
+
+::-webkit-scrollbar-thumb{
+    background:linear-gradient(#7c3aed,#ec4899);
+    border-radius:10px;
+}
+.result-card,
+.glass-card{
+    transition:0.3s ease;
+}
+
+.result-card:hover,
+.glass-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 40px rgba(139,92,246,0.3);
+}
+.navbar{
+    background:rgba(10,15,30,0.95);
+    padding:16px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #1f2937;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:bold;
+    background:linear-gradient(to right,#8b5cf6,#ec4899);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.menu a{
+    color:#d1d5db;
+    text-decoration:none;
+    margin-left:25px;
+    transition:0.3s;
+    font-size:15px;
+}
+
+.menu a:hover{
+    color:#c084fc;
+}
+.footer-section{
+    text-align:center;
+    padding:25px;
+    color:#94a3b8;
+    margin-top:50px;
+    border-top:1px solid #1f2937;
+}
+#loader{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:#050816;
+    z-index:9999;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.spinner{
+    width:70px;
+    height:70px;
+    border:6px solid #1f2937;
+    border-top:6px solid #8b5cf6;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+</style>
+</head>
+<body>
+    <div class="navbar">
+
+    <div class="logo">
+        🏦 Smart Loan AI
+    </div>
+
+    <div class="menu">
+        <a href="/home">Dashboard</a>
+        <a href="/chatbot">AI Assistant</a>
+        <a href="/dashboard">Analytics</a>
+        <a href="/about">About</a>
+        <a href="/contact">Support</a>
+        <a href="/admin">Admin Panel</a>
+        <a href="/login">Logout</a>
+    </div>
+
+</div>
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="{{ url_for('home') }}">
+            </a>
+        </div>
+    </nav>
+
+    <div class="container page-wrapper">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-xl-7">
+                <div class="card result-card glass-card">
+                    <div class="result-header 
+                      {% if status == 'APPROVED' %}eligible
+                         {% elif status == 'REVIEW' %}review
+                             {% else %}not-eligible{% endif %}">
+                        <div class="result-icon">
+                            {% if is_eligible %}
+                                <i class="bi bi-check-circle-fill"></i>
+                            {% else %}
+                                <i class="bi bi-x-circle-fill"></i>
+                            {% endif %}
+                        </div>
+                        <div class="result-title">
+                            {% if status == "APPROVED" %}
+                                       Congratulations! 🎉
+                            {% elif status == "REVIEW" %}
+                               Application Under Review ⚠️
+                            {% else %}
+                                   Application Review Required
+                             {% endif %}
+                        </div>
+                        <div class="result-subtitle">
+                            {% if status == "APPROVED" %}
+                                You are eligible for this loan
+                            {% elif status == "REVIEW" %}
+                                 Your application is under review
+                            {% else %}
+                                You are not eligible for this loan at this time
+                             {% endif %}
+                        </div>
+
+                    </div>
+                    
+                    <div class="details-section">
+                        <div class="p-3 border-bottom">
+                            <h6 class="mb-0 text-secondary fw-semibold">
+                                <i class="bi bi-info-circle me-2"></i>Application Details
+                            </h6>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="detail-label">Loan ID</div>
+                                </div>
+                                <div class="col-md-9">
+                                    <div class="detail-value">{{ user_input.Loan_ID }}</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="detail-label">Personal Info</div>
+                                </div>
+                                <div class="col-md-9">
+                                    <div class="detail-value">
+                                        {{ user_input.Gender }}, {{ user_input.Married }}, {{ user_input.Dependents }} dependents
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="detail-label">Education & Employment</div>
+                                </div>
+                                <div class="col-md-9">
+                                    <div class="detail-value">
+                                        {{ user_input.Education }}, {{ user_input.Self_Employed }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="detail-label">Income Details</div>
+                                </div>
+                                <div class="col-md-9">
+                                    <div class="detail-value">
+                                       Applicant: ₹ {{ "{:,.0f}".format(user_input.ApplicantIncome) }}, 
+                                       Co-applicant: ₹ {{ "{:,.0f}".format(user_input.CoapplicantIncome) }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="detail-label">Loan Request</div>
+                                </div>
+                                <div class="col-md-9">
+                                    <div class="detail-value">
+                                        Amount: ₹ {{ "{:,.0f}".format(user_input.LoanAmount) }}, 
+                                        Term: {{ user_input.Loan_Amount_Term }} days
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="detail-label">Additional Factors</div>
+                                </div>
+                                <div class="col-md-9">
+                                    <div class="detail-value">
+                                        Credit History: {% if user_input.Credit_History | int == 1 %}Good{% else %}Bad{% endif %}, 
+                                        Property Area: {{ user_input.Property_Area }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-3">
+    <h6 class="text-secondary fw-semibold">
+        <i class="bi bi-speedometer2 me-2"></i>Confidence Score
+    </h6>
+    <div class="progress" style="height: 20px;">
+        <div class="progress-bar bg-info" style="width: {{ ((confidence | default(0) | float) * 100) }}%">
+    {{ ((confidence | default(0) | float) * 100) | round(2) }}%
+</div>
+    </div>
+</div>
+<div class="p-3">
+    <h6 class="text-secondary fw-semibold">
+        <i class="bi bi-lightbulb me-2"></i>Decision Reasons
+    </h6>
+    <ul class="mb-0">
+        {% for r in reasons %}
+            <li>{{ r }}</li>
+        {% endfor %}
+    </ul>
+</div>
+<div class="p-3">
+    <h6 class="text-secondary fw-semibold">
+        <i class="bi bi-shield-exclamation me-2"></i>Bias Detection
+    </h6>
+
+    {% if bias %}
+        <div class="alert alert-warning">
+            {% for b in bias %}
+                <div>⚠️ {{ b }}</div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-success">
+            ✅ No bias detected
+        </div>
+    {% endif %}
+</div>
+<div class="p-4 text-center">
+  {% if status == "APPROVED" %}
+      <div class="alert alert-success border-0" role="alert">
+          <i class="bi bi-lightbulb-fill me-2"></i>
+          <strong>Next Steps:</strong> Contact our loan officer to proceed with the application process.
+      </div>
+  {% elif status == "REVIEW" %}
+      <div class="alert alert-info border-0" role="alert">
+          <i class="bi bi-lightbulb-fill me-2"></i>
+          <strong>Recommendations:</strong> Consider improving your credit score or providing additional documentation.
+      </div>
+  {% else %}
+      <div class="alert alert-danger border-0" role="alert">
+          <i class="bi bi-x-circle me-2"></i>
+          <strong>Rejected:</strong> Your application does not meet current criteria.
+      </div>
+  {% endif %}
+
+  <a href="{{ url_for('home') }}" class="btn btn-back btn-lg px-4">
+      <i class="bi bi-arrow-left me-2"></i>Make Another Prediction
+  </a>
+
+  <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg mt-2">
+    <i class="bi bi-bar-chart-fill me-2"></i>
+    View Analytics Dashboard
+</a>
+
+  <a href="/download-report" class="btn btn-primary mt-2">
+    📄 Download PDF Report
+</a>
+
+</div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-3 text-white-50 small">
+                    <i class="bi bi-shield-check"></i> This prediction is based on the provided information and our AI model analysis.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<footer class="footer-section">
+
+    © 2026 Smart Loan AI • Developed using Flask & Machine Learning
+
+</footer>
+<div id="loader">
+    <div class="spinner"></div>
+</div>
+<script>
+
+window.addEventListener("load",function(){
+
+    document.getElementById("loader").style.display="none";
+
+});
+
+</script>
+</body>
+</html>

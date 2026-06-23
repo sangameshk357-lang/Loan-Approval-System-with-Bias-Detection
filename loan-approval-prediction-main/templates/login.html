@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:#050816;
+            overflow:hidden;
+            position:relative;
+        }
+
+        /* Background Glow */
+        .bg1{
+            position:absolute;
+            width:350px;
+            height:350px;
+            background:purple;
+            border-radius:50%;
+            top:-100px;
+            right:-100px;
+            filter:blur(130px);
+            opacity:0.5;
+        }
+
+        .bg2{
+            position:absolute;
+            width:300px;
+            height:300px;
+            background:#ff00aa;
+            border-radius:50%;
+            bottom:-100px;
+            left:-100px;
+            filter:blur(130px);
+            opacity:0.4;
+        }
+
+        /* Login Box */
+        .login-box{
+            width:400px;
+            padding:40px;
+            border-radius:20px;
+            background:rgba(17, 24, 39, 0.9);
+            border:1px solid #2d3748;
+            backdrop-filter:blur(10px);
+            position:relative;
+            z-index:1;
+            box-shadow:0 0 30px rgba(0,0,0,0.5);
+        }
+
+        .logo{
+            width:60px;
+            height:60px;
+            margin:auto;
+            border-radius:18px;
+            background:linear-gradient(to right,#7c3aed,#ec4899);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:white;
+            font-size:28px;
+            margin-bottom:20px;
+        }
+
+        h2{
+            color:white;
+            text-align:center;
+            margin-bottom:10px;
+            font-size:32px;
+        }
+
+        p{
+            color:#9ca3af;
+            text-align:center;
+            margin-bottom:30px;
+            font-size:14px;
+        }
+
+        .input-box{
+            margin-bottom:20px;
+        }
+
+        .input-box label{
+            display:block;
+            color:#d1d5db;
+            margin-bottom:8px;
+            font-size:14px;
+        }
+
+        input{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:12px;
+            background:#1f2937;
+            color:white;
+            font-size:15px;
+        }
+
+        input:focus{
+            outline:none;
+            border:1px solid #9333ea;
+        }
+
+        .remember{
+            display:flex;
+            align-items:center;
+            gap:8px;
+            color:#9ca3af;
+            font-size:14px;
+            margin-bottom:20px;
+        }
+
+        .remember input{
+            width:auto;
+        }
+
+        button{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:12px;
+            background:linear-gradient(to right,#7c3aed,#ec4899);
+            color:white;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            opacity:0.9;
+            transform:scale(1.02);
+        }
+
+        .footer{
+            text-align:center;
+            margin-top:20px;
+            color:#9ca3af;
+            font-size:14px;
+        }
+
+        .footer a{
+            color:#c084fc;
+            text-decoration:none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="bg1"></div>
+    <div class="bg2"></div>
+
+    <div class="login-box">
+
+        <div class="logo">✦</div>
+
+        <h2>Welcome Back</h2>
+        <p>Sign in to your admin account</p>
+
+        <form method="POST">
+
+            <div class="input-box">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Enter username" required>
+            </div>
+
+            <div class="input-box">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter password" required>
+            </div>
+
+            <div class="remember">
+                <input type="checkbox">
+                Remember me
+            </div>
+
+            <button type="submit">Sign In</button>
+
+        </form>
+
+        <div class="footer">
+            Need help? <a href="#">Contact Admin</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

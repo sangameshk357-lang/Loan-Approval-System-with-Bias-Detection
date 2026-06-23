@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loan Approval Prediction</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+    :root {
+        --brand-primary: #8b5cf6;
+        --brand-secondary: #ec4899;
+        --dark-bg: #050816;
+        --card-bg: rgba(17, 24, 39, 0.92);
+    }
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:'Poppins', sans-serif;
+    }
+
+    body{
+        min-height:100vh;
+        background:#050816;
+        overflow-x:hidden;
+        color:white;
+        position:relative;
+    }
+
+    /* Background Glow */
+    body::before{
+        content:'';
+        position:absolute;
+        width:350px;
+        height:350px;
+        background:purple;
+        top:-100px;
+        right:-100px;
+        filter:blur(140px);
+        opacity:0.4;
+        border-radius:50%;
+    }
+
+    body::after{
+        content:'';
+        position:absolute;
+        width:300px;
+        height:300px;
+        background:#ff00aa;
+        bottom:-100px;
+        left:-100px;
+        filter:blur(140px);
+        opacity:0.3;
+        border-radius:50%;
+    }
+
+    /* Navbar */
+    .navbar{
+        background:rgba(10,15,30,0.95);
+        padding:14px 40px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        border-bottom:1px solid #1f2937;
+        position:sticky;
+        top:0;
+        z-index:1000;
+    }
+
+    .logo{
+        font-size:26px;
+        font-weight:bold;
+        background:linear-gradient(to right,#8b5cf6,#ec4899);
+        -webkit-background-clip:text;
+        -webkit-text-fill-color:transparent;
+    }
+
+    .menu a{
+        color:#d1d5db;
+        text-decoration:none;
+        margin-left:25px;
+        transition:0.3s;
+        font-size:15px;
+    }
+
+    .menu a:hover{
+        color:#c084fc;
+    }
+
+    /* Main Wrapper */
+    .page-wrapper{
+        padding:50px 20px;
+        position:relative;
+        z-index:1;
+    }
+
+    /* Card */
+    .glass-card{
+        background:var(--card-bg);
+        backdrop-filter:blur(12px);
+        border:1px solid #2d3748;
+        box-shadow:0 0 30px rgba(0,0,0,0.5);
+        border-radius:25px;
+        padding:20px;
+    }
+
+    /* Heading */
+    .brand-gradient-text{
+        background:linear-gradient(to right,#60a5fa,#c084fc);
+        -webkit-background-clip:text;
+        -webkit-text-fill-color:transparent;
+        font-weight:bold;
+    }
+
+    .text-muted{
+        color:#9ca3af !important;
+    }
+
+    /* Inputs */
+    .form-control,
+    .form-select{
+        height:52px;
+        border-radius:14px;
+        background:#1f2937;
+        border:1px solid #374151;
+        color:white;
+    }
+
+    .form-control::placeholder{
+        color:#9ca3af;
+    }
+
+    .form-control:focus,
+    .form-select:focus{
+        background:#1f2937;
+        color:white;
+        border-color:#8b5cf6;
+        box-shadow:none;
+    }
+
+    .input-group-text{
+        background:#111827;
+        border:1px solid #374151;
+        color:#d1d5db;
+        border-radius:14px 0 0 14px;
+    }
+
+    label{
+        color:#d1d5db;
+        font-weight:500;
+        margin-bottom:8px;
+    }
+
+    /* Sections */
+    .form-section-title{
+        color:#cbd5e1 !important;
+        font-size:18px;
+        font-weight:600;
+    }
+
+    hr{
+        border-color:#374151;
+    }
+
+    /* Button */
+    .btn-brand{
+        background:linear-gradient(to right,#7c3aed,#ec4899);
+        border:none;
+        border-radius:14px;
+        height:55px;
+        font-size:18px;
+        font-weight:bold;
+        transition:0.3s;
+    }
+
+    .btn-brand:hover{
+        transform:scale(1.01);
+        opacity:0.95;
+    }
+
+    /* Footer */
+    .footer{
+        color:#94a3b8;
+    }
+
+    /* Alert */
+    .alert{
+        border-radius:14px;
+    }
+
+    /* Mobile */
+    @media(max-width:768px){
+
+        .navbar{
+            flex-direction:column;
+            gap:15px;
+            text-align:center;
+        }
+
+        .menu a{
+            margin:0 10px;
+            font-size:14px;
+        }
+
+        .logo{
+            font-size:22px;
+        }
+    }
+
+    /* Hero Section */
+
+.hero-title{
+    font-size:55px;
+    font-weight:700;
+    background:linear-gradient(to right,#60a5fa,#c084fc);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    margin-bottom:15px;
+}
+
+.hero-subtitle{
+    color:#cbd5e1;
+    font-size:20px;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-track{
+    background:#111827;
+}
+
+::-webkit-scrollbar-thumb{
+    background:linear-gradient(#7c3aed,#ec4899);
+    border-radius:10px;
+}
+
+/* Hover Effect */
+
+.glass-card{
+    transition:0.3s ease;
+}
+
+.glass-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 40px rgba(139,92,246,0.3);
+}
+
+/* Footer */
+
+.footer-section{
+    text-align:center;
+    padding:25px;
+    color:#94a3b8;
+    margin-top:50px;
+    border-top:1px solid #1f2937;
+}
+
+/* Loader */
+
+#loader{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:#050816;
+    z-index:9999;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    top:0;
+    left:0;
+}
+
+.spinner{
+    width:70px;
+    height:70px;
+    border:6px solid #1f2937;
+    border-top:6px solid #8b5cf6;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+
+
+/* Navbar */
+.footer-section{
+    text-align:center;
+    padding:25px;
+    color:#94a3b8;
+    margin-top:50px;
+    border-top:1px solid #1f2937;
+}
+
+/* Loader */
+
+#loader{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:#050816;
+    z-index:9999;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    top:0;
+    left:0;
+}
+
+.spinner{
+    width:70px;
+    height:70px;
+    border:6px solid #1f2937;
+    border-top:6px solid #8b5cf6;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:15px;
+        text-align:center;
+    }
+
+    .menu a{
+        margin:0 10px;
+        font-size:14px;
+    }
+
+    .logo{
+        font-size:22px;
+    }
+}
+
+
+
+</style>
+    {% set _ = inputs.get('dummy_access', '') %}
+    {% if prediction is defined %}
+        {% set pred_str = (prediction|string) %}
+        {% set pred_low = pred_str|lower %}
+        {% set positive = pred_low in ['y','yes','approved','1','true','approve','loan approved'] %}
+    {% endif %}
+
+
+</head>
+<body>
+    <div class="navbar">
+
+    <div class="logo">
+         Smart Loan AI
+    </div>
+
+    <div class="menu">
+        <a href="/home">Home</a>
+        <a href="/chatbot">AI Chatbot</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/login">Logout</a>
+    </div>
+
+</div>
+    
+
+    <div class="container page-wrapper">
+        <div class="hero-section text-center mb-5">
+
+    <h1 class="hero-title">
+        AI-Powered Loan Prediction System
+    </h1>
+
+    <p class="hero-subtitle">
+        Smart financial decision making using Machine Learning & Explainable AI
+    </p>
+
+</div>
+        <div class="row">
+            <div class="col-lg-12">
+                
+
+                {% if error %}
+                <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    {{ error }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endif %}
+
+                <div class="card glass-card border-0">
+                    <div class="card-header bg-transparent py-3 px-4">
+                        <h3 class="mb-0 fw-semibold text-dark">
+                            <span class="brand-gradient-text">Loan Approval Prediction</span>
+                        </h3>
+                        <small class="text-muted">Fill in applicant, financial, and loan details to get a prediction.</small>
+                    </div>
+                    <div class="card-body p-4">
+                        <form method="POST" action="/home" id="predictForm" novalidate>
+                            <div class="mb-4">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+            <label for="Loan_ID" class="form-label">Loan ID</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-hash"></i></span>
+                                            <input type="text" class="form-control" id="Loan_ID" name="Loan_ID" placeholder="e.g., LP001002" value="{{ inputs.get('Loan_ID','') }}" required>
+                                        </div>
+        </div>
+                                    <div class="col-md-3">
+            <label for="Gender" class="form-label">Gender</label>
+            <select class="form-select" name="Gender" id="Gender" required>
+                                            <option value="" disabled {% if not inputs.get('Gender') %}selected{% endif %}>Select</option>
+                <option value="Male" {% if inputs.get('Gender') == 'Male' %}selected{% endif %}>Male</option>
+                <option value="Female" {% if inputs.get('Gender') == 'Female' %}selected{% endif %}>Female</option>
+            </select>
+        </div>
+                                    <div class="col-md-3">
+            <label for="Married" class="form-label">Married</label>
+            <select class="form-select" name="Married" id="Married" required>
+                <option value="" disabled {% if not inputs.get('Married') %}selected{% endif %}>Select</option>
+                <option value="Yes" {% if inputs.get('Married') == 'Yes' %}selected{% endif %}>Yes</option>
+                <option value="No" {% if inputs.get('Married') == 'No' %}selected{% endif %}>No</option>
+            </select>
+        </div>
+
+                                    <div class="col-md-3">
+                                        <label for="Dependents" class="form-label">Dependents</label>
+                                        <input type="number" min="0" class="form-control" id="Dependents" name="Dependents" placeholder="0" value="{{ inputs.get('Dependents','') }}" required>
+        </div>
+                                    <div class="col-md-5">
+            <label for="Education" class="form-label">Education</label>
+            <select class="form-select" name="Education" id="Education" required>
+                <option value="" disabled {% if not inputs.get('Education') %}selected{% endif %}>Select Education</option>
+                <option value="Graduate" {% if inputs.get('Education') == 'Graduate' %}selected{% endif %}>Graduate</option>
+                <option value="Not Graduate" {% if inputs.get('Education') == 'Not Graduate' %}selected{% endif %}>Not Graduate</option>
+            </select>
+        </div>
+                                    <div class="col-md-4">
+            <label for="Self_Employed" class="form-label">Self Employed</label>
+            <select class="form-select" name="Self_Employed" id="Self_Employed" required>
+                <option value="" disabled {% if not inputs.get('Self_Employed') %}selected{% endif %}>Select</option>
+                <option value="Yes" {% if inputs.get('Self_Employed') == 'Yes' %}selected{% endif %}>Yes</option>
+                <option value="No" {% if inputs.get('Self_Employed') == 'No' %}selected{% endif %}>No</option>
+            </select>
+        </div>
+                                </div>
+        </div>
+
+                            <hr class="my-4" />
+                            <h6 class="form-section-title mb-3 text-secondary"><i class="bi bi-cash-coin me-1"></i> Financial</h6>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="ApplicantIncome" class="form-label">
+                                            <i class="bi bi-cash-coin"></i>
+                                            Applicant Income/year
+                                        </label>
+                                        <input type="number" class="form-control" id="ApplicantIncome" name="ApplicantIncome" 
+                                               value="{{ inputs.get('ApplicantIncome', '') }}" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="CoapplicantIncome" class="form-label">
+                                            <i class="bi bi-cash-coin"></i>
+                                            Co-applicant Income/year
+                                        </label>
+                                        <input type="number" class="form-control" id="CoapplicantIncome" name="CoapplicantIncome" 
+                                               value="{{ inputs.get('CoapplicantIncome', '') }}" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h6 class="form-section-title mb-3 text-secondary"><i class="bi bi-file-earmark-text me-1"></i> Loan Details</h6>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+            <label for="LoanAmount" class="form-label">Loan Amount</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-123"></i></span>
+                                        <input type="number" min="0" step="0.01" class="form-control" id="LoanAmount" name="LoanAmount" placeholder="e.g., 12000" value="{{ inputs.get('LoanAmount','') }}" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="Loan_Amount_Term" class="form-label">Term (days)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-calendar3"></i></span>
+                                        <input type="number" min="0" step="0.01" class="form-control" id="Loan_Amount_Term" name="Loan_Amount_Term" placeholder="e.g., 360" value="{{ inputs.get('Loan_Amount_Term','') }}" required>
+        </div>
+        </div>
+                                <div class="col-md-4">
+            <label for="Credit_History" class="form-label">Credit History</label>
+            <select class="form-select" name="Credit_History" id="Credit_History" required>
+                <option value="" disabled {% if not inputs.get('Credit_History') %}selected{% endif %}>Select</option>
+                <option value="1" {% if inputs.get('Credit_History') == '1' or inputs.get('Credit_History')==1 %}selected{% endif %}>Good</option>
+                <option value="0" {% if inputs.get('Credit_History') == '0' or inputs.get('Credit_History')==0 %}selected{% endif %}>Bad</option>
+            </select>
+        </div>
+                                <div class="col-md-6">
+            <label for="Property_Area" class="form-label">Property Area</label>
+            <select class="form-select" name="Property_Area" id="Property_Area" required>
+                <option value="" disabled {% if not inputs.get('Property_Area') %}selected{% endif %}>Select</option>
+                <option value="Urban" {% if inputs.get('Property_Area') == 'Urban' %}selected{% endif %}>Urban</option>
+                <option value="Semiurban" {% if inputs.get('Property_Area') == 'Semiurban' %}selected{% endif %}>Semiurban</option>
+                <option value="Rural" {% if inputs.get('Property_Area') == 'Rural' %}selected{% endif %}>Rural</option>
+            </select>
+                                </div>
+        </div>
+
+                            <div class="d-grid mt-4">
+                                <button type="submit" class="btn btn-brand btn-lg text-white" id="submitBtn">
+                                    <span class="btn-text"><i class="bi bi-magic me-2"></i>Predict</span>
+                                    <span class="btn-spinner d-none"><span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Predicting…</span>
+                                </button>
+                            </div>
+    </form>
+                    </div>
+                </div>
+                <div class="text-center mt-3 footer small">
+                    <i class="bi bi-shield-check"></i> Your inputs are processed securely on this device/server.
+                </div>
+            </div>
+        </div>
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            const form = document.getElementById('predictForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = submitBtn?.querySelector('.btn-text');
+            const btnSpinner = submitBtn?.querySelector('.btn-spinner');
+
+            form?.addEventListener('submit', function () {
+                if (submitBtn && btnText && btnSpinner) {
+                    submitBtn.disabled = true;
+                    btnText.classList.add('d-none');
+                    btnSpinner.classList.remove('d-none');
+                }
+            }, { passive: true });
+        })();
+    </script>
+   <footer class="footer-section">
+
+    © 2026 Smart Loan AI • Developed using Flask & Machine Learning
+
+</footer>
+<div id="loader">
+    <div class="spinner"></div>
+</div>
+
+<script>
+
+window.addEventListener("load",function(){
+
+    document.getElementById("loader").style.display="none";
+
+});
+
+</script>
+</body>
+</html>
